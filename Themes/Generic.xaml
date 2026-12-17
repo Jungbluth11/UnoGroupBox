@@ -9,8 +9,13 @@
             <Setter.Value>
                 <ControlTemplate TargetType="control:GroupBox">
                     <Grid x:Name="RootGrid">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
                         <Border
                             x:Name="Border"
+                            Grid.Row="1"
                             Margin="8"
                             Padding="12,10,12,12"
                             Background="{TemplateBinding Background}"
@@ -21,12 +26,16 @@
                         </Border>
                         <Border
                             x:Name="Header"
+                            Grid.Row="1"
                             Margin="20,0,0,0"
                             Padding="6,0"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Top"
                             Background="{TemplateBinding Background}">
-                            <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" />
+                            <ContentPresenter
+                                x:Name="HeaderPresenter"
+                                Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}" />
                         </Border>
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="ThemeStates">
@@ -42,6 +51,18 @@
                                         <Setter Target="Header.Background" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}, FallbackValue={ThemeResource BackgroundBrush}}" />
                                         <Setter Target="Border.Background" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}, FallbackValue={ThemeResource BackgroundBrush}}" />
                                         <Setter Target="Border.BorderBrush" Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}, FallbackValue={ThemeResource OutlineColor}}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Cupertino">
+                                    <VisualState.Setters>
+                                        <Setter Target="Border.CornerRadius" Value="12" />
+                                        <Setter Target="Border.Margin" Value="8,4,8,8" />
+                                        <Setter Target="Border.Padding" Value="16,14,16,16" />
+                                        <Setter Target="Header.(Grid.Row)" Value="0" />
+                                        <Setter Target="Header.Background" Value="Transparent" />
+                                        <Setter Target="Header.Margin" Value="18,0,0,0" />
+                                        <Setter Target="HeaderPresenter.FontSize" Value="13" />
+                                        <Setter Target="HeaderPresenter.FontWeight" Value="SemiBold" />
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>

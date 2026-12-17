@@ -8,17 +8,11 @@ public sealed partial class GroupBox : ContentControl
         set => SetValue(HeaderProperty, value);
     }
 
-    public static readonly DependencyProperty HeaderProperty =
-        DependencyProperty.Register(nameof(Header), typeof(object), typeof(GroupBox), new PropertyMetadata(null));
-
     public DataTemplate HeaderTemplate
     {
         get => (DataTemplate) GetValue(HeaderTemplateProperty);
         set => SetValue(HeaderTemplateProperty, value);
     }
-
-    public static readonly DependencyProperty HeaderTemplateProperty =
-        DependencyProperty.Register(nameof(HeaderTemplate), typeof(DataTemplate), typeof(GroupBox), new PropertyMetadata(null));
 
     public GroupBoxTheme Theme
     {
@@ -26,25 +20,23 @@ public sealed partial class GroupBox : ContentControl
         set => SetValue(ThemeProperty, value);
     }
 
+    public static readonly DependencyProperty HeaderProperty =
+        DependencyProperty.Register(nameof(Header), typeof(object), typeof(GroupBox), new PropertyMetadata(null));
+
+    public static readonly DependencyProperty HeaderTemplateProperty =
+        DependencyProperty.Register(nameof(HeaderTemplate), typeof(DataTemplate), typeof(GroupBox), new PropertyMetadata(null));
+
     public static readonly DependencyProperty ThemeProperty =
-     DependencyProperty.Register(nameof(Theme), typeof(GroupBoxTheme), typeof(GroupBox),
-         new PropertyMetadata(GroupBoxTheme.Fluent, OnThemeChanged));
+        DependencyProperty.Register(nameof(Theme), typeof(GroupBoxTheme), typeof(GroupBox),
+            new PropertyMetadata(GroupBoxTheme.Fluent, OnThemeChanged));
 
     public GroupBox()
     {
         DefaultStyleKey = typeof(GroupBox);
+        Loaded += OnLoaded;
     }
 
-    private static void OnThemeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        if (d is GroupBox gb)
-        {
-            string state = (GroupBoxTheme) e.NewValue == GroupBoxTheme.Material ? "Material" : "Fluent";
-
-            gb.Loaded += (s, _) => VisualStateManager.GoToState(gb, state, true);
-            VisualStateManager.GoToState(gb, state, true);
-        }
-    }
+    private void OnLoaded(object sender, RoutedEventArgs e) => ApplyTheme();
 
     protected override void OnApplyTemplate()
     {
@@ -52,8 +44,18 @@ public sealed partial class GroupBox : ContentControl
         ApplyTheme();
     }
 
-    void ApplyTheme()
+    private static void OnThemeChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
+        ((GroupBox) sender).ApplyTheme();
+
+    private void ApplyTheme()
     {
-        VisualStateManager.GoToState(this, Theme == GroupBoxTheme.Material ? "Material" : "Fluent", true);
+        string state = Theme switch
+        {
+            GroupBoxTheme.Material => nameof(GroupBoxTheme.Material),
+            GroupBoxTheme.Cupertino => nameof(GroupBoxTheme.Cupertino),
+            _ => nameof(GroupBoxTheme.Fluent)
+        };
+
+        VisualStateManager.GoToState(this, state, true);
     }
 }
