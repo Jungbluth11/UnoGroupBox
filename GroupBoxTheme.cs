@@ -3,5 +3,6 @@ namespace UnoGroupBox;
 public enum GroupBoxTheme
 {
     Fluent,
-    Material
+    Material,
+    Cupertino
 }
